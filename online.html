@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Pharmacy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+    }
+
+    header {
+      background: #28a745;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    nav {
+      background: #333;
+      overflow: hidden;
+    }
+
+    nav a {
+      float: left;
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    nav a:hover {
+      background-color: #575757;
+    }
+
+    .section {
+      display: none;
+      padding: 20px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    form {
+      max-width: 400px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 5px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #28a745;
+      color: white;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    .medicine-card {
+      background: white;
+      margin: 10px;
+      padding: 15px;
+      border-radius: 5px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .medicine-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Online Pharmacy</h1>
+  </header>
+
+  <nav>
+    <a href="#" onclick="showSection('login')">Login</a>
+    <a href="#" onclick="showSection('medicines')">Medicines</a>
+    <a href="#" onclick="showSection('contact')">Contact</a>
+  </nav>
+
+  <!-- Login Section -->
+  <section id="login" class="section active">
+    <h2>Login</h2>
+    <form onsubmit="event.preventDefault(); alert('Login submitted!');">
+      <label>Email:</label>
+      <input type="email" required>
+      <label>Password:</label>
+      <input type="password" required>
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <!-- Medicines Section -->
+  <section id="medicines" class="section">
+    <h2>Our Medicines</h2>
+    <div class="medicine-list">
+      <div class="medicine-card">
+        <h3>Paracetamol</h3>
+        <p>Used for pain relief and fever.</p>
+        <p>Price: $5</p>
+      </div>
+      <div class="medicine-card">
+        <h3>Ibuprofen</h3>
+        <p>Anti-inflammatory and pain relief.</p>
+        <p>Price: $8</p>
+      </div>
+      <div class="medicine-card">
+        <h3>Amoxicillin</h3>
+        <p>Antibiotic for bacterial infections.</p>
+        <p>Price: $12</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <form onsubmit="event.preventDefault(); alert('Message sent!');">
+      <label>Name:</label>
+      <input type="text" required>
+      <label>Email:</label>
+      <input type="email" required>
+      <label>Message:</label>
+      <textarea rows="4" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <script>
+    function showSection(sectionId) {
+      document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(sectionId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
